@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="680" height="300" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    .title    { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+    .subtitle { font-size: 12px; color: #475569; margin-bottom: 10px; font-variant-numeric: lining-nums; }
+    svg text {
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .wire       { stroke: #1e293b; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-blue  { stroke: #2563eb; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-red   { stroke: #dc2626; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .comp       { fill: #ffffff; stroke: #1e293b; stroke-width: 1.6; stroke-linejoin: round; }
+    .gate       { fill: #f8fafc; stroke: #1e293b; stroke-width: 1.6; stroke-linejoin: round; }
+    .lbl        { fill: #0f172a; font-size: 12px; font-weight: 700; }
+    .lbl-italic { fill: #0f172a; font-size: 13px; font-style: italic; font-family: "Times New Roman", Times, "STIX Two Text", serif; }
+    .lbl-sub    { fill: #475569; font-size: 10.5px; }
+    .sub        { font-size: 9px; font-style: normal; }
+    .dot        { fill: #1e293b; }
+    .dot-blue   { fill: #2563eb; }
+    .bubble     { fill: #ffffff; stroke: #1e293b; stroke-width: 1.5; }
+  
+svg{background:#ffffff}</style><rect x="0" y="0" width="680" height="300" fill="#ffffff"/>
+    <!-- 最左终端匹配电阻 2R 接地 -->
+    <g transform="translate(100,70)" data-adc-sym="res-h">
+    <polyline points="0,0 12,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="48,0 60,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="12" y="-6" width="36" height="12" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  </g>
+    <text x="130" y="58" text-anchor="middle" class="lbl-italic">2R</text>
+    <g transform="translate(100,70)" data-adc-sym="gnd"><!-- pin at (0,0) top -->
+    <polyline points="0,0 0,12" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-12" y1="12" x2="12" y2="12" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="-8" y1="17" x2="8" y2="17" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="-4" y1="22" x2="4" y2="22" stroke="#1e293b" stroke-width="1.8"/>
+  </g>
+
+    <!-- 水平 R 梯形网络: 节点 x=160, 240, 320, 400 (y=70) -->
+    <g transform="translate(160,70)" data-adc-sym="res-h">
+    <polyline points="0,0 12,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="48,0 60,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="12" y="-6" width="36" height="12" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  </g><text x="190" y="58" text-anchor="middle" class="lbl-italic">R</text>
+    <line x1="220" y1="70" x2="240" y2="70" class="wire"/>
+    <g transform="translate(240,70)" data-adc-sym="res-h">
+    <polyline points="0,0 12,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="48,0 60,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="12" y="-6" width="36" height="12" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  </g><text x="270" y="58" text-anchor="middle" class="lbl-italic">R</text>
+    <line x1="300" y1="70" x2="320" y2="70" class="wire"/>
+    <g transform="translate(320,70)" data-adc-sym="res-h">
+    <polyline points="0,0 12,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="48,0 60,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="12" y="-6" width="36" height="12" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  </g><text x="350" y="58" text-anchor="middle" class="lbl-italic">R</text>
+    <line x1="380" y1="70" x2="400" y2="70" class="wire"/>
+
+    <!-- MSB 端接 +U_REF -->
+    <line x1="400" y1="70" x2="430" y2="70" class="wire-red"/>
+    <g transform="translate(430,70)" data-adc-sym="term"><circle cx="0" cy="0" r="3.5" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/></g>
+    <text x="442" y="74" class="lbl-italic">+U<tspan class="sub" dy="3">REF</tspan></text>
+
+    <!-- 四条竖直 2R 支路 + 单刀双掷开关 S0..S3 -->
+    <circle cx="160" cy="70" r="2.6" class="dot"/><g transform="translate(160,70)" data-adc-sym="res-v">
+    <polyline points="0,0 0,12" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,48 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="-6" y="12" width="12" height="36" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  </g><text x="174" y="104" class="lbl-italic">2R</text>
+    <g transform="translate(160,130)" data-adc-sym="spdt-v"><!-- SPDT; common (0,0) top; throws (-20,50) & (20,50); blade drawn on the LEFT throw -->
+    <polyline points="0,0 0,15.5" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="0" cy="18" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <circle cx="-20" cy="40" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <circle cx="20" cy="40" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <polyline points="-20,42.5 -20,50" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="20,42.5 20,50" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-1.6" y1="20" x2="-18.4" y2="37.6" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+  </g><text x="132" y="154" text-anchor="end" class="lbl-italic">S<tspan class="sub" dy="3">0</tspan></text>
+
+    <circle cx="240" cy="70" r="2.6" class="dot"/><g transform="translate(240,70)" data-adc-sym="res-v">
+    <polyline points="0,0 0,12" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,48 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="-6" y="12" width="12" height="36" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  </g><text x="254" y="104" class="lbl-italic">2R</text>
+    <g transform="translate(240,130)" data-adc-sym="spdt-v"><!-- SPDT; common (0,0) top; throws (-20,50) & (20,50); blade drawn on the LEFT throw -->
+    <polyline points="0,0 0,15.5" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="0" cy="18" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <circle cx="-20" cy="40" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <circle cx="20" cy="40" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <polyline points="-20,42.5 -20,50" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="20,42.5 20,50" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-1.6" y1="20" x2="-18.4" y2="37.6" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+  </g><text x="212" y="154" text-anchor="end" class="lbl-italic">S<tspan class="sub" dy="3">1</tspan></text>
+
+    <circle cx="320" cy="70" r="2.6" class="dot"/><g transform="translate(320,70)" data-adc-sym="res-v">
+    <polyline points="0,0 0,12" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,48 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="-6" y="12" width="12" height="36" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  </g><text x="334" y="104" class="lbl-italic">2R</text>
+    <g transform="translate(320,130)" data-adc-sym="spdt-v"><!-- SPDT; common (0,0) top; throws (-20,50) & (20,50); blade drawn on the LEFT throw -->
+    <polyline points="0,0 0,15.5" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="0" cy="18" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <circle cx="-20" cy="40" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <circle cx="20" cy="40" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <polyline points="-20,42.5 -20,50" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="20,42.5 20,50" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-1.6" y1="20" x2="-18.4" y2="37.6" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+  </g><text x="292" y="154" text-anchor="end" class="lbl-italic">S<tspan class="sub" dy="3">2</tspan></text>
+
+    <circle cx="400" cy="70" r="2.6" class="dot"/><g transform="translate(400,70)" data-adc-sym="res-v">
+    <polyline points="0,0 0,12" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,48 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="-6" y="12" width="12" height="36" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  </g><text x="414" y="104" class="lbl-italic">2R</text>
+    <g transform="translate(400,130)" data-adc-sym="spdt-v"><!-- SPDT; common (0,0) top; throws (-20,50) & (20,50); blade drawn on the LEFT throw -->
+    <polyline points="0,0 0,15.5" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="0" cy="18" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <circle cx="-20" cy="40" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <circle cx="20" cy="40" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <polyline points="-20,42.5 -20,50" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="20,42.5 20,50" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-1.6" y1="20" x2="-18.4" y2="37.6" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+  </g><text x="372" y="154" text-anchor="end" class="lbl-italic">S<tspan class="sub" dy="3">3</tspan></text>
+
+    <!-- 左掷 (1) -> 蓝色虚地求和母线 (y=200) -> 运放反相端 (470,200) -->
+    <polyline points="140,180 140,200 470,200" class="wire-blue"/>
+    <line x1="220" y1="180" x2="220" y2="200" class="wire-blue"/><circle cx="220" cy="200" r="2.6" class="dot-blue"/>
+    <line x1="300" y1="180" x2="300" y2="200" class="wire-blue"/><circle cx="300" cy="200" r="2.6" class="dot-blue"/>
+    <line x1="380" y1="180" x2="380" y2="200" class="wire-blue"/><circle cx="380" cy="200" r="2.6" class="dot-blue"/>
+    <text x="130" y="196" text-anchor="end" class="lbl-sub" style="fill:#2563eb;">1 (ΣI)</text>
+
+    <!-- 右掷 (0) -> 地母线 (y=230) -->
+    <line x1="180" y1="180" x2="180" y2="230" class="wire"/>
+    <line x1="260" y1="180" x2="260" y2="230" class="wire"/><circle cx="260" cy="230" r="2.6" class="dot"/>
+    <line x1="340" y1="180" x2="340" y2="230" class="wire"/><circle cx="340" cy="230" r="2.6" class="dot"/>
+    <line x1="420" y1="180" x2="420" y2="230" class="wire"/>
+    <line x1="180" y1="230" x2="420" y2="230" class="wire"/>
+    <circle cx="300" cy="230" r="2.6" class="dot"/>
+    <g transform="translate(300,230)" data-adc-sym="gnd"><!-- pin at (0,0) top -->
+    <polyline points="0,0 0,12" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-12" y1="12" x2="12" y2="12" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="-8" y1="17" x2="8" y2="17" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="-4" y1="22" x2="4" y2="22" stroke="#1e293b" stroke-width="1.8"/>
+  </g>
+
+    <!-- 运放 (中心 470,220): −(470,200), +(470,240), Out(570,220) -->
+    <g transform="translate(470,220)" data-adc-sym="opamp">
+    <polyline points="0,-20 20,-20" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,20 20,20" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="90,0 100,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="20,-40 20,40 90,0" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M27,-20 H35 M27,20 H35 M31,16 V24" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  </g>
+    <line x1="470" y1="240" x2="450" y2="240" class="wire"/>
+    <g transform="translate(450,240)" data-adc-sym="gnd"><!-- pin at (0,0) top -->
+    <polyline points="0,0 0,12" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-12" y1="12" x2="12" y2="12" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="-8" y1="17" x2="8" y2="17" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="-4" y1="22" x2="4" y2="22" stroke="#1e293b" stroke-width="1.8"/>
+  </g>
+
+    <!-- 反馈电阻 Rf -->
+    <circle cx="450" cy="200" r="2.6" class="dot-blue"/>
+    <polyline points="450,200 450,140 480,140" class="wire"/>
+    <g transform="translate(480,140)" data-adc-sym="res-h">
+    <polyline points="0,0 12,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="48,0 60,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="12" y="-6" width="36" height="12" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  </g>
+    <text x="510" y="128" text-anchor="middle" class="lbl-italic">R<tspan class="sub" dy="3">f</tspan></text>
+    <polyline points="540,140 580,140 580,220 570,220" class="wire"/>
+    <circle cx="580" cy="220" r="2.6" class="dot"/>
+    <line x1="580" y1="220" x2="610" y2="220" class="wire"/>
+    <g transform="translate(610,220)" data-adc-sym="term"><circle cx="0" cy="0" r="3.5" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/></g>
+    <text x="622" y="224" class="lbl-italic">u<tspan class="sub" dy="3">O</tspan></text>
+  </svg>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"/><style>
+/* analog-digital-circuit base stylesheet — paste inside <style> of every figure.
+   Fonts: never Consolas/Cascadia (slashed 0) and never Georgia (old-style digits). */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #ffffff; color: #0f172a;
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", "Noto Sans CJK SC", sans-serif;
+  display: inline-block; padding: 16px 20px;
+}
+.title    { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+.subtitle { font-size: 12px; color: #475569; margin-bottom: 10px; font-variant-numeric: lining-nums; }
+svg text {
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.wire       { stroke: #1e293b; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wire-blue  { stroke: #2563eb; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wire-red   { stroke: #dc2626; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wire-green { stroke: #059669; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.guide      { stroke: #64748b; stroke-width: 1.1; fill: none; stroke-dasharray: 4 3; }
+.grid       { stroke: #e2e8f0; stroke-width: 1; fill: none; stroke-dasharray: 3 3; }
+.comp       { fill: #ffffff; stroke: #1e293b; stroke-width: 1.6; stroke-linejoin: round; }
+.gate       { fill: #f8fafc; stroke: #1e293b; stroke-width: 1.6; stroke-linejoin: round; }
+.ic         { fill: #f8fafc; stroke: #0f172a; stroke-width: 2; }
+.pin        { fill: #0f172a; font-size: 11px; }
+.pinno      { fill: #64748b; font-size: 9.5px; }
+.lbl        { fill: #0f172a; font-size: 12px; font-weight: 700; }
+.lbl-italic { fill: #0f172a; font-size: 13px; font-style: italic; font-family: "Times New Roman", Times, "STIX Two Text", serif; }
+.lbl-sub    { fill: #475569; font-size: 10.5px; }
+.sub        { font-size: 9px; font-style: normal; }           /* <tspan class="sub" dy="3">b1</tspan> */
+.dot        { fill: #1e293b; }
+.dot-blue   { fill: #2563eb; }
+.dot-red    { fill: #dc2626; }
+.dot-green  { fill: #059669; }
+.bubble     { fill: #ffffff; stroke: #1e293b; stroke-width: 1.5; }
+.ovl        { stroke: #0f172a; stroke-width: 1; }             /* overbar line above a pin name */
+</style></head><body>
+<div class="title">符号库总览 · assets/symbols.svg</div>
+<div class="subtitle">红叉 = 文档中的引脚坐标（相对 &lt;use x y&gt; 原点），全部落在 10px 网格上</div>
+<svg width="960" height="1950" viewBox="0 0 960 1950" xmlns="http://www.w3.org/2000/svg">
+<rect x="2" y="2" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#res-h" x="50" y="60"/>
+<path data-adc-ignore="1" d="M47,57 L53,63 M47,63 L53,57" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M107,57 L113,63 M107,63 L113,57" stroke="#dc2626" stroke-width="1.2"/>
+<text x="80.0" y="140" text-anchor="middle" class="lbl-sub">res-h 电阻</text>
+<rect x="162" y="2" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#res-v" x="240" y="30"/>
+<path data-adc-ignore="1" d="M237,27 L243,33 M237,33 L243,27" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M237,87 L243,93 M237,93 L243,87" stroke="#dc2626" stroke-width="1.2"/>
+<text x="240.0" y="140" text-anchor="middle" class="lbl-sub">res-v</text>
+<rect x="322" y="2" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#pot-v" x="390" y="30"/>
+<path data-adc-ignore="1" d="M387,27 L393,33 M387,33 L393,27" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M387,87 L393,93 M387,93 L393,87" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M407,57 L413,63 M407,63 L413,57" stroke="#dc2626" stroke-width="1.2"/>
+<text x="400.0" y="140" text-anchor="middle" class="lbl-sub">pot-v 电位器</text>
+<rect x="482" y="2" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#cap-h" x="530" y="60"/>
+<path data-adc-ignore="1" d="M527,57 L533,63 M527,63 L533,57" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M587,57 L593,63 M587,63 L593,57" stroke="#dc2626" stroke-width="1.2"/>
+<text x="560.0" y="140" text-anchor="middle" class="lbl-sub">cap-h 电容</text>
+<rect x="642" y="2" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#cap-v" x="720" y="30"/>
+<path data-adc-ignore="1" d="M717,27 L723,33 M717,33 L723,27" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M717,87 L723,93 M717,93 L723,87" stroke="#dc2626" stroke-width="1.2"/>
+<text x="720.0" y="140" text-anchor="middle" class="lbl-sub">cap-v</text>
+<rect x="802" y="2" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#ecap-h" x="850" y="60"/>
+<path data-adc-ignore="1" d="M847,57 L853,63 M847,63 L853,57" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M907,57 L913,63 M907,63 L913,57" stroke="#dc2626" stroke-width="1.2"/>
+<text x="880.0" y="140" text-anchor="middle" class="lbl-sub">ecap-h 电解(+左)</text>
+<rect x="2" y="152" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#ecap-v" x="80" y="180"/>
+<path data-adc-ignore="1" d="M77,177 L83,183 M77,183 L83,177" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M77,237 L83,243 M77,243 L83,237" stroke="#dc2626" stroke-width="1.2"/>
+<text x="80.0" y="290" text-anchor="middle" class="lbl-sub">ecap-v (+上)</text>
+<rect x="162" y="152" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#ind-h" x="210" y="210"/>
+<path data-adc-ignore="1" d="M207,207 L213,213 M207,213 L213,207" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M267,207 L273,213 M267,213 L273,207" stroke="#dc2626" stroke-width="1.2"/>
+<text x="240.0" y="290" text-anchor="middle" class="lbl-sub">ind-h 电感</text>
+<rect x="322" y="152" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#ind-v" x="400" y="180"/>
+<path data-adc-ignore="1" d="M397,177 L403,183 M397,183 L403,177" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M397,237 L403,243 M397,243 L403,237" stroke="#dc2626" stroke-width="1.2"/>
+<text x="400.0" y="290" text-anchor="middle" class="lbl-sub">ind-v</text>
+<rect x="482" y="152" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#xtal-h" x="530" y="210"/>
+<path data-adc-ignore="1" d="M527,207 L533,213 M527,213 L533,207" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M587,207 L593,213 M587,213 L593,207" stroke="#dc2626" stroke-width="1.2"/>
+<text x="560.0" y="290" text-anchor="middle" class="lbl-sub">xtal-h 晶振</text>
+<rect x="642" y="152" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#diode-h" x="690" y="210"/>
+<path data-adc-ignore="1" d="M687,207 L693,213 M687,213 L693,207" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M747,207 L753,213 M747,213 L753,207" stroke="#dc2626" stroke-width="1.2"/>
+<text x="720.0" y="290" text-anchor="middle" class="lbl-sub">diode-h 阳→阴</text>
+<rect x="802" y="152" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#diode-v" x="880" y="180"/>
+<path data-adc-ignore="1" d="M877,177 L883,183 M877,183 L883,177" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M877,237 L883,243 M877,243 L883,237" stroke="#dc2626" stroke-width="1.2"/>
+<text x="880.0" y="290" text-anchor="middle" class="lbl-sub">diode-v 阳上</text>
+<rect x="2" y="302" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#zener-h" x="50" y="360"/>
+<path data-adc-ignore="1" d="M47,357 L53,363 M47,363 L53,357" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M107,357 L113,363 M107,363 L113,357" stroke="#dc2626" stroke-width="1.2"/>
+<text x="80.0" y="440" text-anchor="middle" class="lbl-sub">zener-h 稳压管</text>
+<rect x="162" y="302" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#zener-v" x="240" y="330"/>
+<path data-adc-ignore="1" d="M237,327 L243,333 M237,333 L243,327" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M237,387 L243,393 M237,393 L243,387" stroke="#dc2626" stroke-width="1.2"/>
+<text x="240.0" y="440" text-anchor="middle" class="lbl-sub">zener-v</text>
+<rect x="322" y="302" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#led-v" x="390" y="330"/>
+<path data-adc-ignore="1" d="M387,327 L393,333 M387,333 L393,327" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M387,387 L393,393 M387,393 L393,387" stroke="#dc2626" stroke-width="1.2"/>
+<text x="400.0" y="440" text-anchor="middle" class="lbl-sub">led-v 发光管</text>
+<rect x="482" y="302" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#vsrc-v" x="560" y="330"/>
+<path data-adc-ignore="1" d="M557,327 L563,333 M557,333 L563,327" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M557,387 L563,393 M557,393 L563,387" stroke="#dc2626" stroke-width="1.2"/>
+<text x="560.0" y="440" text-anchor="middle" class="lbl-sub">vsrc-v 电压源</text>
+<rect x="642" y="302" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#isrc-v" x="720" y="330"/>
+<path data-adc-ignore="1" d="M717,327 L723,333 M717,333 L723,327" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M717,387 L723,393 M717,393 L723,387" stroke="#dc2626" stroke-width="1.2"/>
+<text x="720.0" y="440" text-anchor="middle" class="lbl-sub">isrc-v 电流源</text>
+<rect x="802" y="302" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#acsrc-v" x="880" y="330"/>
+<path data-adc-ignore="1" d="M877,327 L883,333 M877,333 L883,327" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M877,387 L883,393 M877,393 L883,387" stroke="#dc2626" stroke-width="1.2"/>
+<text x="880.0" y="440" text-anchor="middle" class="lbl-sub">acsrc-v 正弦源</text>
+<rect x="2" y="452" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#bat-v" x="80" y="480"/>
+<path data-adc-ignore="1" d="M77,477 L83,483 M77,483 L83,477" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M77,537 L83,543 M77,543 L83,537" stroke="#dc2626" stroke-width="1.2"/>
+<text x="80.0" y="590" text-anchor="middle" class="lbl-sub">bat-v 电池</text>
+<rect x="162" y="452" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#dvs-v" x="240" y="480"/>
+<path data-adc-ignore="1" d="M237,477 L243,483 M237,483 L243,477" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M237,537 L243,543 M237,543 L243,537" stroke="#dc2626" stroke-width="1.2"/>
+<text x="240.0" y="590" text-anchor="middle" class="lbl-sub">dvs-v 受控电压源</text>
+<rect x="322" y="452" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#dcs-v" x="400" y="480"/>
+<path data-adc-ignore="1" d="M397,477 L403,483 M397,483 L403,477" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M397,537 L403,543 M397,543 L403,537" stroke="#dc2626" stroke-width="1.2"/>
+<text x="400.0" y="590" text-anchor="middle" class="lbl-sub">dcs-v 受控电流源</text>
+<rect x="482" y="452" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#sw-h" x="530" y="510"/>
+<path data-adc-ignore="1" d="M527,507 L533,513 M527,513 L533,507" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M587,507 L593,513 M587,513 L593,507" stroke="#dc2626" stroke-width="1.2"/>
+<text x="560.0" y="590" text-anchor="middle" class="lbl-sub">sw-h 单刀开关</text>
+<rect x="642" y="452" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#spdt-v" x="720" y="475"/>
+<path data-adc-ignore="1" d="M717,472 L723,478 M717,478 L723,472" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M697,522 L703,528 M697,528 L703,522" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M737,522 L743,528 M737,528 L743,522" stroke="#dc2626" stroke-width="1.2"/>
+<text x="720.0" y="590" text-anchor="middle" class="lbl-sub">spdt-v 单刀双掷</text>
+<rect x="802" y="452" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#gnd" x="880" y="490"/>
+<path data-adc-ignore="1" d="M877,487 L883,493 M877,493 L883,487" stroke="#dc2626" stroke-width="1.2"/>
+<text x="880.0" y="590" text-anchor="middle" class="lbl-sub">gnd 接地</text>
+<rect x="2" y="602" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#term" x="80" y="655"/>
+<path data-adc-ignore="1" d="M77,652 L83,658 M77,658 L83,652" stroke="#dc2626" stroke-width="1.2"/>
+<text x="80.0" y="740" text-anchor="middle" class="lbl-sub">term 端子</text>
+<rect x="162" y="602" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#npn" x="220" y="660"/>
+<path data-adc-ignore="1" d="M217,657 L223,663 M217,663 L223,657" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M247,627 L253,633 M247,633 L253,627" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M247,687 L253,693 M247,693 L253,687" stroke="#dc2626" stroke-width="1.2"/>
+<text x="240.0" y="740" text-anchor="middle" class="lbl-sub">npn B/C/E</text>
+<rect x="322" y="602" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#npn-l" x="420" y="660"/>
+<path data-adc-ignore="1" d="M417,657 L423,663 M417,663 L423,657" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M387,627 L393,633 M387,633 L393,627" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M387,687 L393,693 M387,693 L393,687" stroke="#dc2626" stroke-width="1.2"/>
+<text x="400.0" y="740" text-anchor="middle" class="lbl-sub">npn-l 左向</text>
+<rect x="482" y="602" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#pnp" x="540" y="660"/>
+<path data-adc-ignore="1" d="M537,657 L543,663 M537,663 L543,657" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M567,627 L573,633 M567,633 L573,627" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M567,687 L573,693 M567,693 L573,687" stroke="#dc2626" stroke-width="1.2"/>
+<text x="560.0" y="740" text-anchor="middle" class="lbl-sub">pnp B/E/C</text>
+<rect x="642" y="602" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#pnp-l" x="740" y="660"/>
+<path data-adc-ignore="1" d="M737,657 L743,663 M737,663 L743,657" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M707,627 L713,633 M707,633 L713,627" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M707,687 L713,693 M707,693 L713,687" stroke="#dc2626" stroke-width="1.2"/>
+<text x="720.0" y="740" text-anchor="middle" class="lbl-sub">pnp-l 左向</text>
+<rect x="802" y="602" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#nmos" x="855" y="660"/>
+<path data-adc-ignore="1" d="M852,657 L858,663 M852,663 L858,657" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M892,627 L898,633 M892,633 L898,627" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M892,687 L898,693 M892,693 L898,687" stroke="#dc2626" stroke-width="1.2"/>
+<text x="880.0" y="740" text-anchor="middle" class="lbl-sub">nmos G/D/S</text>
+<rect x="2" y="752" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#nmos-d" x="55" y="810"/>
+<path data-adc-ignore="1" d="M52,807 L58,813 M52,813 L58,807" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M92,777 L98,783 M92,783 L98,777" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M92,837 L98,843 M92,843 L98,837" stroke="#dc2626" stroke-width="1.2"/>
+<text x="80.0" y="890" text-anchor="middle" class="lbl-sub">nmos-d 耗尽型</text>
+<rect x="162" y="752" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#pmos" x="215" y="810"/>
+<path data-adc-ignore="1" d="M212,807 L218,813 M212,813 L218,807" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M252,777 L258,783 M252,783 L258,777" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M252,837 L258,843 M252,843 L258,837" stroke="#dc2626" stroke-width="1.2"/>
+<text x="240.0" y="890" text-anchor="middle" class="lbl-sub">pmos G/S/D</text>
+<rect x="322" y="752" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#njfet" x="375" y="810"/>
+<path data-adc-ignore="1" d="M372,807 L378,813 M372,813 L378,807" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M412,777 L418,783 M412,783 L418,777" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M412,837 L418,843 M412,843 L418,837" stroke="#dc2626" stroke-width="1.2"/>
+<text x="400.0" y="890" text-anchor="middle" class="lbl-sub">njfet G/D/S</text>
+<rect x="482" y="752" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#pjfet" x="535" y="810"/>
+<path data-adc-ignore="1" d="M532,807 L538,813 M532,813 L538,807" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M572,777 L578,783 M572,783 L578,777" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M572,837 L578,843 M572,843 L578,837" stroke="#dc2626" stroke-width="1.2"/>
+<text x="560.0" y="890" text-anchor="middle" class="lbl-sub">pjfet G/S/D</text>
+<rect x="642" y="752" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#opamp" x="670" y="810"/>
+<path data-adc-ignore="1" d="M667,787 L673,793 M667,793 L673,787" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M667,827 L673,833 M667,833 L673,827" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M767,807 L773,813 M767,813 L773,807" stroke="#dc2626" stroke-width="1.2"/>
+<text x="720.0" y="890" text-anchor="middle" class="lbl-sub">opamp −/+/out</text>
+<rect x="802" y="752" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#opamp-l" x="930" y="810"/>
+<path data-adc-ignore="1" d="M927,787 L933,793 M927,793 L933,787" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M927,827 L933,833 M927,833 L933,827" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M827,807 L833,813 M827,813 L833,807" stroke="#dc2626" stroke-width="1.2"/>
+<text x="880.0" y="890" text-anchor="middle" class="lbl-sub">opamp-l 左向</text>
+<rect x="2" y="902" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#xfmr" x="65" y="930"/>
+<path data-adc-ignore="1" d="M62,927 L68,933 M62,933 L68,927" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M62,987 L68,993 M62,993 L68,987" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M92,927 L98,933 M92,933 L98,927" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M92,987 L98,993 M92,993 L98,987" stroke="#dc2626" stroke-width="1.2"/>
+<text x="80.0" y="1040" text-anchor="middle" class="lbl-sub">xfmr 变压器</text>
+<rect x="162" y="902" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#and" x="205" y="960"/>
+<path data-adc-ignore="1" d="M202,947 L208,953 M202,953 L208,947" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M202,967 L208,973 M202,973 L208,967" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M272,957 L278,963 M272,963 L278,957" stroke="#dc2626" stroke-width="1.2"/>
+<text x="240.0" y="1040" text-anchor="middle" class="lbl-sub">and</text>
+<rect x="322" y="902" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#nand" x="365" y="960"/>
+<path data-adc-ignore="1" d="M362,947 L368,953 M362,953 L368,947" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M362,967 L368,973 M362,973 L368,967" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M432,957 L438,963 M432,963 L438,957" stroke="#dc2626" stroke-width="1.2"/>
+<text x="400.0" y="1040" text-anchor="middle" class="lbl-sub">nand</text>
+<rect x="482" y="902" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#or" x="525" y="960"/>
+<path data-adc-ignore="1" d="M522,947 L528,953 M522,953 L528,947" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M522,967 L528,973 M522,973 L528,967" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M592,957 L598,963 M592,963 L598,957" stroke="#dc2626" stroke-width="1.2"/>
+<text x="560.0" y="1040" text-anchor="middle" class="lbl-sub">or</text>
+<rect x="642" y="902" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#nor" x="685" y="960"/>
+<path data-adc-ignore="1" d="M682,947 L688,953 M682,953 L688,947" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M682,967 L688,973 M682,973 L688,967" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M752,957 L758,963 M752,963 L758,957" stroke="#dc2626" stroke-width="1.2"/>
+<text x="720.0" y="1040" text-anchor="middle" class="lbl-sub">nor</text>
+<rect x="802" y="902" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#xor" x="845" y="960"/>
+<path data-adc-ignore="1" d="M842,947 L848,953 M842,953 L848,947" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M842,967 L848,973 M842,973 L848,967" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M912,957 L918,963 M912,963 L918,957" stroke="#dc2626" stroke-width="1.2"/>
+<text x="880.0" y="1040" text-anchor="middle" class="lbl-sub">xor</text>
+<rect x="2" y="1052" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#xnor" x="45" y="1110"/>
+<path data-adc-ignore="1" d="M42,1097 L48,1103 M42,1103 L48,1097" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M42,1117 L48,1123 M42,1123 L48,1117" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M112,1107 L118,1113 M112,1113 L118,1107" stroke="#dc2626" stroke-width="1.2"/>
+<text x="80.0" y="1190" text-anchor="middle" class="lbl-sub">xnor</text>
+<rect x="162" y="1052" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#not" x="210" y="1110"/>
+<path data-adc-ignore="1" d="M207,1107 L213,1113 M207,1113 L213,1107" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M267,1107 L273,1113 M267,1113 L273,1107" stroke="#dc2626" stroke-width="1.2"/>
+<text x="240.0" y="1190" text-anchor="middle" class="lbl-sub">not</text>
+<rect x="322" y="1052" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#buf" x="370" y="1110"/>
+<path data-adc-ignore="1" d="M367,1107 L373,1113 M367,1113 L373,1107" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M427,1107 L433,1113 M427,1113 L433,1107" stroke="#dc2626" stroke-width="1.2"/>
+<text x="400.0" y="1190" text-anchor="middle" class="lbl-sub">buf</text>
+<rect x="482" y="1052" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#and-l" x="595" y="1110"/>
+<path data-adc-ignore="1" d="M592,1097 L598,1103 M592,1103 L598,1097" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M592,1117 L598,1123 M592,1123 L598,1117" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M522,1107 L528,1113 M522,1113 L528,1107" stroke="#dc2626" stroke-width="1.2"/>
+<text x="560.0" y="1190" text-anchor="middle" class="lbl-sub">and-l 左向</text>
+<rect x="642" y="1052" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#nand-l" x="755" y="1110"/>
+<path data-adc-ignore="1" d="M752,1097 L758,1103 M752,1103 L758,1097" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M752,1117 L758,1123 M752,1123 L758,1117" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M682,1107 L688,1113 M682,1113 L688,1107" stroke="#dc2626" stroke-width="1.2"/>
+<text x="720.0" y="1190" text-anchor="middle" class="lbl-sub">nand-l 左向</text>
+<rect x="802" y="1052" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#or-l" x="915" y="1110"/>
+<path data-adc-ignore="1" d="M912,1097 L918,1103 M912,1103 L918,1097" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M912,1117 L918,1123 M912,1123 L918,1117" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M842,1107 L848,1113 M842,1113 L848,1107" stroke="#dc2626" stroke-width="1.2"/>
+<text x="880.0" y="1190" text-anchor="middle" class="lbl-sub">or-l 左向</text>
+<rect x="2" y="1202" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#nor-l" x="115" y="1260"/>
+<path data-adc-ignore="1" d="M112,1247 L118,1253 M112,1253 L118,1247" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M112,1267 L118,1273 M112,1273 L118,1267" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M42,1257 L48,1263 M42,1263 L48,1257" stroke="#dc2626" stroke-width="1.2"/>
+<text x="80.0" y="1340" text-anchor="middle" class="lbl-sub">nor-l 左向</text>
+<rect x="162" y="1202" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#xor-l" x="275" y="1260"/>
+<path data-adc-ignore="1" d="M272,1247 L278,1253 M272,1253 L278,1247" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M272,1267 L278,1273 M272,1273 L278,1267" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M202,1257 L208,1263 M202,1263 L208,1257" stroke="#dc2626" stroke-width="1.2"/>
+<text x="240.0" y="1340" text-anchor="middle" class="lbl-sub">xor-l 左向</text>
+<rect x="322" y="1202" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#xnor-l" x="435" y="1260"/>
+<path data-adc-ignore="1" d="M432,1247 L438,1253 M432,1253 L438,1247" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M432,1267 L438,1273 M432,1273 L438,1267" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M362,1257 L368,1263 M362,1263 L368,1257" stroke="#dc2626" stroke-width="1.2"/>
+<text x="400.0" y="1340" text-anchor="middle" class="lbl-sub">xnor-l 左向</text>
+<rect x="482" y="1202" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#not-l" x="590" y="1260"/>
+<path data-adc-ignore="1" d="M587,1257 L593,1263 M587,1263 L593,1257" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M527,1257 L533,1263 M527,1263 L533,1257" stroke="#dc2626" stroke-width="1.2"/>
+<text x="560.0" y="1340" text-anchor="middle" class="lbl-sub">not-l 左向</text>
+<rect x="642" y="1202" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#buf-l" x="750" y="1260"/>
+<path data-adc-ignore="1" d="M747,1257 L753,1263 M747,1263 L753,1257" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M687,1257 L693,1263 M687,1263 L693,1257" stroke="#dc2626" stroke-width="1.2"/>
+<text x="720.0" y="1340" text-anchor="middle" class="lbl-sub">buf-l 左向</text>
+<rect x="802" y="1202" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#and3" x="845" y="1260"/>
+<path data-adc-ignore="1" d="M842,1237 L848,1243 M842,1243 L848,1237" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M842,1257 L848,1263 M842,1263 L848,1257" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M842,1277 L848,1283 M842,1283 L848,1277" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M912,1257 L918,1263 M912,1263 L918,1257" stroke="#dc2626" stroke-width="1.2"/>
+<text x="880.0" y="1340" text-anchor="middle" class="lbl-sub">and3 三输入</text>
+<rect x="2" y="1352" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#nand3" x="45" y="1410"/>
+<path data-adc-ignore="1" d="M42,1387 L48,1393 M42,1393 L48,1387" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M42,1407 L48,1413 M42,1413 L48,1407" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M42,1427 L48,1433 M42,1433 L48,1427" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M112,1407 L118,1413 M112,1413 L118,1407" stroke="#dc2626" stroke-width="1.2"/>
+<text x="80.0" y="1490" text-anchor="middle" class="lbl-sub">nand3</text>
+<rect x="162" y="1352" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#or3" x="205" y="1410"/>
+<path data-adc-ignore="1" d="M202,1387 L208,1393 M202,1393 L208,1387" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M202,1407 L208,1413 M202,1413 L208,1407" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M202,1427 L208,1433 M202,1433 L208,1427" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M272,1407 L278,1413 M272,1413 L278,1407" stroke="#dc2626" stroke-width="1.2"/>
+<text x="240.0" y="1490" text-anchor="middle" class="lbl-sub">or3</text>
+<rect x="322" y="1352" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#nor3" x="365" y="1410"/>
+<path data-adc-ignore="1" d="M362,1387 L368,1393 M362,1393 L368,1387" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M362,1407 L368,1413 M362,1413 L368,1407" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M362,1427 L368,1433 M362,1433 L368,1427" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M432,1407 L438,1413 M432,1413 L438,1407" stroke="#dc2626" stroke-width="1.2"/>
+<text x="400.0" y="1490" text-anchor="middle" class="lbl-sub">nor3</text>
+<rect x="482" y="1352" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#and3-l" x="595" y="1410"/>
+<path data-adc-ignore="1" d="M592,1387 L598,1393 M592,1393 L598,1387" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M592,1407 L598,1413 M592,1413 L598,1407" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M592,1427 L598,1433 M592,1433 L598,1427" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M522,1407 L528,1413 M522,1413 L528,1407" stroke="#dc2626" stroke-width="1.2"/>
+<text x="560.0" y="1490" text-anchor="middle" class="lbl-sub">and3-l 左向</text>
+<rect x="642" y="1352" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#nand3-l" x="755" y="1410"/>
+<path data-adc-ignore="1" d="M752,1387 L758,1393 M752,1393 L758,1387" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M752,1407 L758,1413 M752,1413 L758,1407" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M752,1427 L758,1433 M752,1433 L758,1427" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M682,1407 L688,1413 M682,1413 L688,1407" stroke="#dc2626" stroke-width="1.2"/>
+<text x="720.0" y="1490" text-anchor="middle" class="lbl-sub">nand3-l</text>
+<rect x="802" y="1352" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#or3-l" x="915" y="1410"/>
+<path data-adc-ignore="1" d="M912,1387 L918,1393 M912,1393 L918,1387" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M912,1407 L918,1413 M912,1413 L918,1407" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M912,1427 L918,1433 M912,1433 L918,1427" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M842,1407 L848,1413 M842,1413 L848,1407" stroke="#dc2626" stroke-width="1.2"/>
+<text x="880.0" y="1490" text-anchor="middle" class="lbl-sub">or3-l</text>
+<rect x="2" y="1502" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#nor3-l" x="115" y="1560"/>
+<path data-adc-ignore="1" d="M112,1537 L118,1543 M112,1543 L118,1537" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M112,1557 L118,1563 M112,1563 L118,1557" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M112,1577 L118,1583 M112,1583 L118,1577" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M42,1557 L48,1563 M42,1563 L48,1557" stroke="#dc2626" stroke-width="1.2"/>
+<text x="80.0" y="1640" text-anchor="middle" class="lbl-sub">nor3-l</text>
+<rect x="162" y="1502" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#and4" x="205" y="1560"/>
+<path data-adc-ignore="1" d="M202,1527 L208,1533 M202,1533 L208,1527" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M202,1547 L208,1553 M202,1553 L208,1547" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M202,1567 L208,1573 M202,1573 L208,1567" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M202,1587 L208,1593 M202,1593 L208,1587" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M272,1557 L278,1563 M272,1563 L278,1557" stroke="#dc2626" stroke-width="1.2"/>
+<text x="240.0" y="1640" text-anchor="middle" class="lbl-sub">and4 四输入</text>
+<rect x="322" y="1502" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#nand4" x="365" y="1560"/>
+<path data-adc-ignore="1" d="M362,1527 L368,1533 M362,1533 L368,1527" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M362,1547 L368,1553 M362,1553 L368,1547" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M362,1567 L368,1573 M362,1573 L368,1567" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M362,1587 L368,1593 M362,1593 L368,1587" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M432,1557 L438,1563 M432,1563 L438,1557" stroke="#dc2626" stroke-width="1.2"/>
+<text x="400.0" y="1640" text-anchor="middle" class="lbl-sub">nand4</text>
+<rect x="482" y="1502" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#or4" x="525" y="1560"/>
+<path data-adc-ignore="1" d="M522,1527 L528,1533 M522,1533 L528,1527" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M522,1547 L528,1553 M522,1553 L528,1547" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M522,1567 L528,1573 M522,1573 L528,1567" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M522,1587 L528,1593 M522,1593 L528,1587" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M592,1557 L598,1563 M592,1563 L598,1557" stroke="#dc2626" stroke-width="1.2"/>
+<text x="560.0" y="1640" text-anchor="middle" class="lbl-sub">or4</text>
+<rect x="642" y="1502" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#nor4" x="685" y="1560"/>
+<path data-adc-ignore="1" d="M682,1527 L688,1533 M682,1533 L688,1527" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M682,1547 L688,1553 M682,1553 L688,1547" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M682,1567 L688,1573 M682,1573 L688,1567" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M682,1587 L688,1593 M682,1593 L688,1587" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M752,1557 L758,1563 M752,1563 L758,1557" stroke="#dc2626" stroke-width="1.2"/>
+<text x="720.0" y="1640" text-anchor="middle" class="lbl-sub">nor4</text>
+<rect x="802" y="1502" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#and4-l" x="915" y="1560"/>
+<path data-adc-ignore="1" d="M912,1527 L918,1533 M912,1533 L918,1527" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M912,1547 L918,1553 M912,1553 L918,1547" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M912,1567 L918,1573 M912,1573 L918,1567" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M912,1587 L918,1593 M912,1593 L918,1587" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M842,1557 L848,1563 M842,1563 L848,1557" stroke="#dc2626" stroke-width="1.2"/>
+<text x="880.0" y="1640" text-anchor="middle" class="lbl-sub">and4-l 左向</text>
+<rect x="2" y="1652" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#nand4-l" x="115" y="1710"/>
+<path data-adc-ignore="1" d="M112,1677 L118,1683 M112,1683 L118,1677" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M112,1697 L118,1703 M112,1703 L118,1697" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M112,1717 L118,1723 M112,1723 L118,1717" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M112,1737 L118,1743 M112,1743 L118,1737" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M42,1707 L48,1713 M42,1713 L48,1707" stroke="#dc2626" stroke-width="1.2"/>
+<text x="80.0" y="1790" text-anchor="middle" class="lbl-sub">nand4-l</text>
+<rect x="162" y="1652" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#or4-l" x="275" y="1710"/>
+<path data-adc-ignore="1" d="M272,1677 L278,1683 M272,1683 L278,1677" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M272,1697 L278,1703 M272,1703 L278,1697" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M272,1717 L278,1723 M272,1723 L278,1717" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M272,1737 L278,1743 M272,1743 L278,1737" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M202,1707 L208,1713 M202,1713 L208,1707" stroke="#dc2626" stroke-width="1.2"/>
+<text x="240.0" y="1790" text-anchor="middle" class="lbl-sub">or4-l</text>
+<rect x="322" y="1652" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#nor4-l" x="435" y="1710"/>
+<path data-adc-ignore="1" d="M432,1677 L438,1683 M432,1683 L438,1677" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M432,1697 L438,1703 M432,1703 L438,1697" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M432,1717 L438,1723 M432,1723 L438,1717" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M432,1737 L438,1743 M432,1743 L438,1737" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M362,1707 L368,1713 M362,1713 L368,1707" stroke="#dc2626" stroke-width="1.2"/>
+<text x="400.0" y="1790" text-anchor="middle" class="lbl-sub">nor4-l</text>
+<rect x="482" y="1652" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#tribuf" x="530" y="1720"/>
+<path data-adc-ignore="1" d="M527,1717 L533,1723 M527,1723 L533,1717" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M587,1717 L593,1723 M587,1723 L593,1717" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M557,1687 L563,1693 M557,1693 L563,1687" stroke="#dc2626" stroke-width="1.2"/>
+<text x="560.0" y="1790" text-anchor="middle" class="lbl-sub">tribuf EN</text>
+<rect x="642" y="1652" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#tribuf-n" x="690" y="1720"/>
+<path data-adc-ignore="1" d="M687,1717 L693,1723 M687,1723 L693,1717" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M747,1717 L753,1723 M747,1723 L753,1717" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M717,1687 L723,1693 M717,1693 L723,1687" stroke="#dc2626" stroke-width="1.2"/>
+<text x="720.0" y="1790" text-anchor="middle" class="lbl-sub">tribuf-n EN'</text>
+<rect x="802" y="1652" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#tg" x="850" y="1710"/>
+<path data-adc-ignore="1" d="M847,1707 L853,1713 M847,1713 L853,1707" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M907,1707 L913,1713 M907,1713 L913,1707" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M877,1677 L883,1683 M877,1683 L883,1677" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M877,1737 L883,1743 M877,1743 L883,1737" stroke="#dc2626" stroke-width="1.2"/>
+<text x="880.0" y="1790" text-anchor="middle" class="lbl-sub">tg 传输门</text>
+<rect x="2" y="1802" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#dff" x="30" y="1865"/>
+<path data-adc-ignore="1" d="M27,1842 L33,1848 M27,1848 L33,1842" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M27,1882 L33,1888 M27,1888 L33,1882" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M127,1842 L133,1848 M127,1848 L133,1842" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M127,1882 L133,1888 M127,1888 L133,1882" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M77,1802 L83,1808 M77,1808 L83,1802" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M77,1922 L83,1928 M77,1928 L83,1922" stroke="#dc2626" stroke-width="1.2"/>
+<text x="80.0" y="1940" text-anchor="middle" class="lbl-sub">dff</text>
+<rect x="162" y="1802" width="156" height="146" rx="6" fill="none" stroke="#e2e8f0"/>
+<use href="#jkff" x="190" y="1865"/>
+<path data-adc-ignore="1" d="M187,1842 L193,1848 M187,1848 L193,1842" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M187,1862 L193,1868 M187,1868 L193,1862" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M187,1882 L193,1888 M187,1888 L193,1882" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M287,1842 L293,1848 M287,1848 L293,1842" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M287,1882 L293,1888 M287,1888 L293,1882" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M237,1802 L243,1808 M237,1808 L243,1802" stroke="#dc2626" stroke-width="1.2"/>
+<path data-adc-ignore="1" d="M237,1922 L243,1928 M237,1928 L243,1922" stroke="#dc2626" stroke-width="1.2"/>
+<text x="240.0" y="1940" text-anchor="middle" class="lbl-sub">jkff</text>
+</svg></body></html>

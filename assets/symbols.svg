@@ -1,0 +1,513 @@
+<!--
+  analog-digital-circuit symbol library  (auto-injected by render_png.py)
+  =====================================================================
+  Use:   <use href="#res-v" x="200" y="100"/>        (origin = first pin)
+  Rotate: <use href="#vsrc-v" x="X" y="Y" transform="rotate(-90 X Y)"/>  (vertical -> horizontal, first pin on the left)
+  Mirror: <use href="#spdt-v" x="X" y="Y" transform="translate(2X 0) scale(-1 1)"/>  (equivalently: matrix(-1 0 0 1 2X 0))
+  Every pin sits on the 10px grid relative to the origin. Pin tables: references/symbols.md
+  Symbols carry presentation attributes, so they render even without the base CSS.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" id="__adc_defs" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+<defs>
+  <!-- ======== markers (for user-drawn arrows; symbols use polygons) ======== -->
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#1e293b"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#2563eb"/></marker>
+  <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#dc2626"/></marker>
+  <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#059669"/></marker>
+
+  <!-- ======== passive two-terminal: pins (0,0) & (60,0) [-h] or (0,0) & (0,60) [-v] ======== -->
+  <g id="res-h">
+    <polyline points="0,0 12,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="48,0 60,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="12" y="-6" width="36" height="12" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  </g>
+  <g id="res-v">
+    <polyline points="0,0 0,12" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,48 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="-6" y="12" width="12" height="36" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  </g>
+  <g id="pot-v"><!-- pins: top (0,0) bottom (0,60) wiper (20,30) -->
+    <polyline points="0,0 0,12" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,48 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="-6" y="12" width="12" height="36" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+    <polyline points="20,30 13,30" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="6,30 13.5,26.6 13.5,33.4" fill="#1e293b"/>
+  </g>
+  <g id="cap-h">
+    <polyline points="0,0 26,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="34,0 60,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="26" y1="-14" x2="26" y2="14" stroke="#1e293b" stroke-width="2.2"/>
+    <line x1="34" y1="-14" x2="34" y2="14" stroke="#1e293b" stroke-width="2.2"/>
+  </g>
+  <g id="cap-v">
+    <polyline points="0,0 0,26" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,34 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-14" y1="26" x2="14" y2="26" stroke="#1e293b" stroke-width="2.2"/>
+    <line x1="-14" y1="34" x2="14" y2="34" stroke="#1e293b" stroke-width="2.2"/>
+  </g>
+  <g id="ecap-h"><!-- + on the LEFT pin (0,0) -->
+    <polyline points="0,0 26,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="33,0 60,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="26" y1="-14" x2="26" y2="14" stroke="#1e293b" stroke-width="2.2"/>
+    <path d="M36,-14 Q30,0 36,14" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+    <path d="M14,-11 H20 M17,-14 V-8" fill="none" stroke="#1e293b" stroke-width="1.3"/>
+  </g>
+  <g id="ecap-v"><!-- + on the TOP pin (0,0) -->
+    <polyline points="0,0 0,26" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,33 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-14" y1="26" x2="14" y2="26" stroke="#1e293b" stroke-width="2.2"/>
+    <path d="M-14,36 Q0,30 14,36" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+    <path d="M8,17 H14 M11,14 V20" fill="none" stroke="#1e293b" stroke-width="1.3"/>
+  </g>
+  <g id="ind-h"><!-- humps bulge upward -->
+    <polyline points="0,0 10,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M10,0 A5,5 0 0,1 20,0 A5,5 0 0,1 30,0 A5,5 0 0,1 40,0 A5,5 0 0,1 50,0" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    <polyline points="50,0 60,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <g id="ind-v"><!-- humps bulge to the right -->
+    <polyline points="0,0 0,10" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M0,10 A5,5 0 0,1 0,20 A5,5 0 0,1 0,30 A5,5 0 0,1 0,40 A5,5 0 0,1 0,50" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    <polyline points="0,50 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <g id="xtal-h">
+    <polyline points="0,0 22,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="38,0 60,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="22" y1="-10" x2="22" y2="10" stroke="#1e293b" stroke-width="2"/>
+    <line x1="38" y1="-10" x2="38" y2="10" stroke="#1e293b" stroke-width="2"/>
+    <rect x="26" y="-13" width="8" height="26" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  </g>
+
+  <!-- ======== diodes: ANODE = first pin (0,0), CATHODE = second pin ======== -->
+  <g id="diode-h">
+    <polyline points="0,0 22,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="38,0 60,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="22,-9 22,9 38,0" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <line x1="38" y1="-9" x2="38" y2="9" stroke="#1e293b" stroke-width="2"/>
+  </g>
+  <g id="diode-v">
+    <polyline points="0,0 0,22" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,38 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="-9,22 9,22 0,38" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <line x1="-9" y1="38" x2="9" y2="38" stroke="#1e293b" stroke-width="2"/>
+  </g>
+  <g id="zener-h">
+    <polyline points="0,0 22,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="38,0 60,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="22,-9 22,9 38,0" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <polyline points="34,-12 38,-9 38,9 42,12" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+  </g>
+  <g id="zener-v">
+    <polyline points="0,0 0,22" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,38 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="-9,22 9,22 0,38" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <polyline points="-12,34 -9,38 9,38 12,42" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+  </g>
+  <g id="led-v"><!-- light arrows point outward to the right -->
+    <polyline points="0,0 0,22" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,38 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="-9,22 9,22 0,38" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <line x1="-9" y1="38" x2="9" y2="38" stroke="#1e293b" stroke-width="2"/>
+    <path d="M10,26 L19,19 M10,33 L19,26" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+    <polygon points="22,16.5 15.6,19 19.4,23.2" fill="#1e293b"/>
+    <polygon points="22,23.5 15.6,26 19.4,30.2" fill="#1e293b"/>
+  </g>
+
+  <!-- ======== sources: pins (0,0) top & (0,60) bottom ======== -->
+  <g id="vsrc-v"><!-- independent voltage source, + at top -->
+    <polyline points="0,0 0,15" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,45 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="0" cy="30" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+    <path d="M-4,23 H4 M0,19 V27 M-4,38 H4" fill="none" stroke="#1e293b" stroke-width="1.4"/>
+  </g>
+  <g id="isrc-v"><!-- independent current source, arrow = current direction (toward top pin) -->
+    <polyline points="0,0 0,15" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,45 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="0" cy="30" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+    <line x1="0" y1="39" x2="0" y2="27" stroke="#1e293b" stroke-width="1.6"/>
+    <polygon points="0,20 -3.6,28 3.6,28" fill="#1e293b"/>
+  </g>
+  <g id="acsrc-v"><!-- sinusoidal source -->
+    <polyline points="0,0 0,15" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,45 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="0" cy="30" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+    <path d="M-9,30 C-6,21 -3,21 0,30 S6,39 9,30" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  </g>
+  <g id="bat-v"><!-- battery / DC supply: long plate (+) on top -->
+    <polyline points="0,0 0,26" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,34 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-14" y1="26" x2="14" y2="26" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="-7" y1="34" x2="7" y2="34" stroke="#1e293b" stroke-width="3.2"/>
+  </g>
+  <g id="dvs-v"><!-- DIAMOND controlled VOLTAGE source (VCVS/CCVS), + at top -->
+    <polyline points="0,0 0,12" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,48 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="0,12 16,30 0,48 -16,30" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M-3.5,23 H3.5 M0,19.5 V26.5 M-3.5,38 H3.5" fill="none" stroke="#1e293b" stroke-width="1.3"/>
+  </g>
+  <g id="dcs-v"><!-- DIAMOND controlled CURRENT source (VCCS/CCCS), arrow points DOWN (top pin -> bottom pin) -->
+    <polyline points="0,0 0,12" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,48 0,60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="0,12 16,30 0,48 -16,30" class="comp" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <line x1="0" y1="21" x2="0" y2="33" stroke="#1e293b" stroke-width="1.6"/>
+    <polygon points="0,40 -3.6,32 3.6,32" fill="#1e293b"/>
+  </g>
+
+  <!-- ======== switches, ground, terminals ======== -->
+  <g id="sw-h"><!-- SPST, open; pins (0,0) & (60,0) -->
+    <polyline points="0,0 17.5,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="42.5,0 60,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="20" cy="0" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <circle cx="40" cy="0" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="21.5" y1="-2" x2="40" y2="-13" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <g id="spdt-v"><!-- SPDT; common (0,0) top; throws (-20,50) & (20,50); blade drawn on the LEFT throw -->
+    <polyline points="0,0 0,15.5" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="0" cy="18" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <circle cx="-20" cy="40" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <circle cx="20" cy="40" r="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <polyline points="-20,42.5 -20,50" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="20,42.5 20,50" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-1.6" y1="20" x2="-18.4" y2="37.6" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <g id="gnd"><!-- pin at (0,0) top -->
+    <polyline points="0,0 0,12" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-12" y1="12" x2="12" y2="12" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="-8" y1="17" x2="8" y2="17" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="-4" y1="22" x2="4" y2="22" stroke="#1e293b" stroke-width="1.8"/>
+  </g>
+  <g id="term"><circle cx="0" cy="0" r="3.5" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/></g>
+  <g id="dot"><circle cx="0" cy="0" r="2.6" class="dot" fill="#1e293b"/></g>
+
+  <!-- ======== BJT: base (0,0); NPN C (30,-30) E (30,30); PNP E (30,-30) C (30,30) ======== -->
+  <g id="npn">
+    <polyline points="0,0 16,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="16" y1="-16" x2="16" y2="16" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+    <polyline points="16,-8 30,-21 30,-30" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="16,8 30,21 30,30" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="27.9,19.05 20.6,16.64 24.95,11.94" fill="#1e293b"/>
+  </g>
+  <g id="npn-l"><!-- mirrored NPN facing left: base (0,0); C (-30,-30) E (-30,30) -->
+    <polyline points="0,0 -16,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-16" y1="-16" x2="-16" y2="16" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+    <polyline points="-16,-8 -30,-21 -30,-30" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="-16,8 -30,21 -30,30" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-27.9,19.05 -20.6,16.64 -24.95,11.94" fill="#1e293b"/>
+  </g>
+  <g id="pnp">
+    <polyline points="0,0 16,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="16" y1="-16" x2="16" y2="16" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+    <polyline points="30,-30 30,-21 16,-8" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="16,8 30,21 30,30" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="18.94,-10.73 21.89,-17.84 26.25,-13.14" fill="#1e293b"/>
+  </g>
+  <g id="pnp-l"><!-- mirrored PNP facing left: base (0,0); E (-30,-30) C (-30,30) -->
+    <polyline points="0,0 -16,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-16" y1="-16" x2="-16" y2="16" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+    <polyline points="-30,-30 -30,-21 -16,-8" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="-16,8 -30,21 -30,30" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-18.94,-10.73 -21.89,-17.84 -26.25,-13.14" fill="#1e293b"/>
+  </g>
+
+  <!-- ======== FET: gate (0,0); N-type D (40,-30) S (40,30); P-type S (40,-30) D (40,30) ======== -->
+  <g id="nmos"><!-- enhancement N-MOS, bulk tied to source, bulk arrow INTO channel -->
+    <polyline points="0,0 14,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="14" y1="-18" x2="14" y2="18" stroke="#1e293b" stroke-width="2"/>
+    <path d="M20,-19 V-10 M20,-5 V5 M20,10 V19" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+    <polyline points="20,-15 40,-15 40,-30" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="20,15 40,15 40,30" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="28,0 40,0 40,15" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="21.5,0 28.5,-3.2 28.5,3.2" fill="#1e293b"/>
+    <circle cx="40" cy="15" r="2.2" class="dot" fill="#1e293b"/>
+  </g>
+  <g id="nmos-d"><!-- depletion N-MOS: continuous channel -->
+    <polyline points="0,0 14,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="14" y1="-18" x2="14" y2="18" stroke="#1e293b" stroke-width="2"/>
+    <line x1="20" y1="-19" x2="20" y2="19" stroke="#1e293b" stroke-width="2.2"/>
+    <polyline points="20,-15 40,-15 40,-30" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="20,15 40,15 40,30" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="28,0 40,0 40,15" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="21.5,0 28.5,-3.2 28.5,3.2" fill="#1e293b"/>
+    <circle cx="40" cy="15" r="2.2" class="dot" fill="#1e293b"/>
+  </g>
+  <g id="pmos"><!-- enhancement P-MOS: SOURCE on top, bulk arrow OUT of channel -->
+    <polyline points="0,0 14,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="14" y1="-18" x2="14" y2="18" stroke="#1e293b" stroke-width="2"/>
+    <path d="M20,-19 V-10 M20,-5 V5 M20,10 V19" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+    <polyline points="40,-30 40,-15 20,-15" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="20,15 40,15 40,30" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="21,0 31,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="38,0 40,0 40,-15" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="38,0 31,-3.2 31,3.2" fill="#1e293b"/>
+    <circle cx="40" cy="-15" r="2.2" class="dot" fill="#1e293b"/>
+  </g>
+  <g id="njfet"><!-- N-JFET: gate arrow INTO channel -->
+    <polyline points="0,0 20,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="19,0 11,-3.6 11,3.6" fill="#1e293b"/>
+    <line x1="20" y1="-20" x2="20" y2="20" stroke="#1e293b" stroke-width="2.4"/>
+    <polyline points="20,-14 40,-14 40,-30" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="20,14 40,14 40,30" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="pjfet"><!-- P-JFET: gate arrow OUT of channel; S on top -->
+    <polyline points="0,0 20,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="10,0 18,-3.6 18,3.6" fill="#1e293b"/>
+    <line x1="20" y1="-20" x2="20" y2="20" stroke="#1e293b" stroke-width="2.4"/>
+    <polyline points="20,-14 40,-14 40,-30" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="20,14 40,14 40,30" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ======== op-amp: − (0,-20), + (0,20), out (100,0). Flip +/− with transform="matrix(1 0 0 -1 0 2Y)" ======== -->
+  <g id="opamp">
+    <polyline points="0,-20 20,-20" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,20 20,20" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="90,0 100,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="20,-40 20,40 90,0" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M27,-20 H35 M27,20 H35 M31,16 V24" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  </g>
+  <g id="opamp-l"><!-- left-facing op-amp: − (0,-20), + (0,20), out (-100,0) -->
+    <polyline points="0,-20 -20,-20" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="0,20 -20,20" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polyline points="-90,0 -100,0" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="-20,-40 -20,40 -90,0" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M-27,-20 H-35 M-27,20 H-35 M-31,16 V24" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  </g>
+
+  <!-- ======== transformer: P1 (0,0) P2 (0,60) | S1 (30,0) S2 (30,60). Dots: (-7,7) & (37,7) ======== -->
+  <g id="xfmr">
+    <path d="M0,0 A7.5,7.5 0 0,1 0,15 A7.5,7.5 0 0,1 0,30 A7.5,7.5 0 0,1 0,45 A7.5,7.5 0 0,1 0,60" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    <line x1="12.5" y1="-2" x2="12.5" y2="62" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="17.5" y1="-2" x2="17.5" y2="62" stroke="#1e293b" stroke-width="1.8"/>
+    <path d="M30,0 A7.5,7.5 0 0,0 30,15 A7.5,7.5 0 0,0 30,30 A7.5,7.5 0 0,0 30,45 A7.5,7.5 0 0,0 30,60" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+  </g>
+
+  <!-- ======== logic gates (distinctive shape + GB label): in (0,-10) (0,10), out (70,0); NOT/BUF in (0,0) out (60,0) ======== -->
+  <g id="and">
+    <path d="M0,-10 H10 M0,10 H10 M50,0 H70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M10,-20 H30 A20,20 0 0,1 30,20 H10 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="27" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11" fill="#475569">&amp;</text>
+  </g>
+  <g id="nand">
+    <path d="M0,-10 H10 M0,10 H10 M58,0 H70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M10,-20 H30 A20,20 0 0,1 30,20 H10 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="54" cy="0" r="4" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="27" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11" fill="#475569">&amp;</text>
+  </g>
+  <g id="or">
+    <path d="M0,-10 H13.75 M0,10 H13.75 M56,0 H70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M10,-20 Q20,0 10,20 H28 Q46,18 56,0 Q46,-18 28,-20 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="32" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">≥1</text>
+  </g>
+  <g id="nor">
+    <path d="M0,-10 H13.75 M0,10 H13.75 M64,0 H70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M10,-20 Q20,0 10,20 H28 Q46,18 56,0 Q46,-18 28,-20 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="60" cy="0" r="4" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="32" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">≥1</text>
+  </g>
+  <g id="xor">
+    <path d="M0,-10 H13.75 M0,10 H13.75 M56,0 H70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M4,-20 Q14,0 4,20" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    <path d="M10,-20 Q20,0 10,20 H28 Q46,18 56,0 Q46,-18 28,-20 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="32" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">=1</text>
+  </g>
+  <g id="xnor">
+    <path d="M0,-10 H13.75 M0,10 H13.75 M64,0 H70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M4,-20 Q14,0 4,20" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    <path d="M10,-20 Q20,0 10,20 H28 Q46,18 56,0 Q46,-18 28,-20 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="60" cy="0" r="4" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="32" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">=1</text>
+  </g>
+  <g id="not">
+    <path d="M0,0 H20 M52,0 H60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="20,-12 20,12 44,0" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="48" cy="0" r="4" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  </g>
+  <g id="buf">
+    <path d="M0,0 H20 M44,0 H60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="20,-12 20,12 44,0" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+  <!-- ======== left-facing feedback logic gates: in (0,-10) (0,10), out (-70,0); NOT-L/BUF-L in (0,0) out (-60,0) ======== -->
+  <g id="and-l">
+    <path d="M0,-10 H-10 M0,10 H-10 M-50,0 H-70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-10,-20 H-30 A20,20 0 0,0 -30,20 H-10 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="-27" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11" fill="#475569">&amp;</text>
+  </g>
+  <g id="nand-l">
+    <path d="M0,-10 H-10 M0,10 H-10 M-58,0 H-70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-10,-20 H-30 A20,20 0 0,0 -30,20 H-10 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="-54" cy="0" r="4" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="-27" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11" fill="#475569">&amp;</text>
+  </g>
+  <g id="or-l">
+    <path d="M0,-10 H-13.75 M0,10 H-13.75 M-56,0 H-70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-10,-20 Q-20,0 -10,20 H-28 Q-46,18 -56,0 Q-46,-18 -28,-20 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="-32" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">≥1</text>
+  </g>
+  <g id="nor-l">
+    <path d="M0,-10 H-13.75 M0,10 H-13.75 M-64,0 H-70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-10,-20 Q-20,0 -10,20 H-28 Q-46,18 -56,0 Q-46,-18 -28,-20 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="-60" cy="0" r="4" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="-32" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">≥1</text>
+  </g>
+  <g id="xor-l">
+    <path d="M0,-10 H-13.75 M0,10 H-13.75 M-56,0 H-70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-4,-20 Q-14,0 -4,20" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    <path d="M-10,-20 Q-20,0 -10,20 H-28 Q-46,18 -56,0 Q-46,-18 -28,-20 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="-32" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">=1</text>
+  </g>
+  <g id="xnor-l">
+    <path d="M0,-10 H-13.75 M0,10 H-13.75 M-64,0 H-70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-4,-20 Q-14,0 -4,20" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+    <path d="M-10,-20 Q-20,0 -10,20 H-28 Q-46,18 -56,0 Q-46,-18 -28,-20 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="-60" cy="0" r="4" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="-32" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">=1</text>
+  </g>
+  <g id="not-l">
+    <path d="M0,0 H-20 M-52,0 H-60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="-20,-12 -20,12 -44,0" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="-48" cy="0" r="4" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  </g>
+  <g id="buf-l">
+    <path d="M0,0 H-20 M-44,0 H-60" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="-20,-12 -20,12 -44,0" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+  <!-- ======== 3-input gates: in (0,-20) (0,0) (0,20), out (±70,0) ======== -->
+  <g id="and3">
+    <path d="M0,-20 H10 M0,0 H10 M0,20 H10 M52,0 H70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M10,-28 H26 A26,28 0 0,1 26,28 H10 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="27" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11" fill="#475569">&amp;</text>
+  </g>
+  <g id="nand3">
+    <path d="M0,-20 H10 M0,0 H10 M0,20 H10 M60,0 H70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M10,-28 H26 A26,28 0 0,1 26,28 H10 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="56" cy="0" r="4" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="27" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11" fill="#475569">&amp;</text>
+  </g>
+  <g id="or3">
+    <path d="M0,-20 H12.9 M0,0 H16 M0,20 H12.9 M56,0 H70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M10,-28 Q22,0 10,28 H28 Q46,24 56,0 Q46,-24 28,-28 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="32" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">≥1</text>
+  </g>
+  <g id="nor3">
+    <path d="M0,-20 H12.9 M0,0 H16 M0,20 H12.9 M64,0 H70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M10,-28 Q22,0 10,28 H28 Q46,24 56,0 Q46,-24 28,-28 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="60" cy="0" r="4" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="32" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">≥1</text>
+  </g>
+  <g id="and3-l">
+    <path d="M0,-20 H-10 M0,0 H-10 M0,20 H-10 M-52,0 H-70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-10,-28 H-26 A26,28 0 0,0 -26,28 H-10 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="-27" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11" fill="#475569">&amp;</text>
+  </g>
+  <g id="nand3-l">
+    <path d="M0,-20 H-10 M0,0 H-10 M0,20 H-10 M-60,0 H-70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-10,-28 H-26 A26,28 0 0,0 -26,28 H-10 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="-56" cy="0" r="4" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="-27" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11" fill="#475569">&amp;</text>
+  </g>
+  <g id="or3-l">
+    <path d="M0,-20 H-12.9 M0,0 H-16 M0,20 H-12.9 M-56,0 H-70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-10,-28 Q-22,0 -10,28 H-28 Q-46,24 -56,0 Q-46,-24 -28,-28 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="-32" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">≥1</text>
+  </g>
+  <g id="nor3-l">
+    <path d="M0,-20 H-12.9 M0,0 H-16 M0,20 H-12.9 M-64,0 H-70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-10,-28 Q-22,0 -10,28 H-28 Q-46,24 -56,0 Q-46,-24 -28,-28 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="-60" cy="0" r="4" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="-32" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">≥1</text>
+  </g>
+  <!-- ======== 4-input gates: in (0,-30) (0,-10) (0,10) (0,30), out (±70,0) ======== -->
+  <g id="and4">
+    <path d="M0,-30 H10 M0,-10 H10 M0,10 H10 M0,30 H10 M52,0 H70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M10,-36 H22 A30,36 0 0,1 22,36 H10 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="27" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11" fill="#475569">&amp;</text>
+  </g>
+  <g id="nand4">
+    <path d="M0,-30 H10 M0,-10 H10 M0,10 H10 M0,30 H10 M60,0 H70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M10,-36 H22 A30,36 0 0,1 22,36 H10 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="56" cy="0" r="4" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="27" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11" fill="#475569">&amp;</text>
+  </g>
+  <g id="or4">
+    <path d="M0,-30 H12.1 M0,-10 H16.5 M0,10 H16.5 M0,30 H12.1 M56,0 H70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M10,-36 Q24,0 10,36 H28 Q46,30 56,0 Q46,-30 28,-36 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="32" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">≥1</text>
+  </g>
+  <g id="nor4">
+    <path d="M0,-30 H12.1 M0,-10 H16.5 M0,10 H16.5 M0,30 H12.1 M64,0 H70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M10,-36 Q24,0 10,36 H28 Q46,30 56,0 Q46,-30 28,-36 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="60" cy="0" r="4" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="32" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">≥1</text>
+  </g>
+  <g id="and4-l">
+    <path d="M0,-30 H-10 M0,-10 H-10 M0,10 H-10 M0,30 H-10 M-52,0 H-70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-10,-36 H-22 A30,36 0 0,0 -22,36 H-10 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="-27" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11" fill="#475569">&amp;</text>
+  </g>
+  <g id="nand4-l">
+    <path d="M0,-30 H-10 M0,-10 H-10 M0,10 H-10 M0,30 H-10 M-60,0 H-70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-10,-36 H-22 A30,36 0 0,0 -22,36 H-10 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="-56" cy="0" r="4" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="-27" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11" fill="#475569">&amp;</text>
+  </g>
+  <g id="or4-l">
+    <path d="M0,-30 H-12.1 M0,-10 H-16.5 M0,10 H-16.5 M0,30 H-12.1 M-56,0 H-70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-10,-36 Q-24,0 -10,36 H-28 Q-46,30 -56,0 Q-46,-30 -28,-36 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="-32" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">≥1</text>
+  </g>
+  <g id="nor4-l">
+    <path d="M0,-30 H-12.1 M0,-10 H-16.5 M0,10 H-16.5 M0,30 H-12.1 M-64,0 H-70" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-10,-36 Q-24,0 -10,36 H-28 Q-46,30 -56,0 Q-46,-30 -28,-36 Z" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="-60" cy="0" r="4" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="-32" y="4" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">≥1</text>
+  </g>
+  <g id="tribuf"><!-- tri-state buffer, active-HIGH EN at (30,-30) -->
+    <path d="M0,0 H20 M44,0 H60 M30,-30 V-7" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="20,-12 20,12 44,0" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+  <g id="tribuf-n"><!-- tri-state buffer, active-LOW EN' at (30,-30) -->
+    <path d="M0,0 H20 M44,0 H60 M30,-30 V-14" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="20,-12 20,12 44,0" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="30" cy="-10.5" r="3.5" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  </g>
+  <g id="tg"><!-- CMOS transmission gate: in (0,0) out (60,0) C' (30,-30, bubble) C (30,30) -->
+    <path d="M0,0 H20 M40,0 H60 M30,-30 V-17.5 M30,30 V10.5" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="20" y1="-14" x2="20" y2="14" stroke="#1e293b" stroke-width="1.6"/>
+    <line x1="40" y1="-14" x2="40" y2="14" stroke="#1e293b" stroke-width="1.6"/>
+    <polygon points="20,-14 40,-7 20,0" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="40,0 20,7 40,14" class="gate" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="30" cy="-14" r="3.5" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  </g>
+
+  <!-- ======== flip-flops (box 20..80 x -40..40): D (0,-20) CLK (0,20) | Q (100,-20) Q' (100,20) | S_D' (50,-60) R_D' (50,60) ======== -->
+  <g id="dff">
+    <path d="M0,-20 H20 M0,20 H20 M80,-20 H100 M88,20 H100 M50,-60 V-48 M50,60 V48" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="20" y="-40" width="60" height="80" rx="2" class="ic" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="84" cy="20" r="3.5" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <circle cx="50" cy="-44" r="3.5" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <circle cx="50" cy="44" r="3.5" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <polyline points="20,14 28,20 20,26" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+    <g font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11" fill="#0f172a">
+      <text x="26" y="-16">1D</text><text x="31" y="24">C1</text>
+      <text x="74" y="-16" text-anchor="end">Q</text><text x="74" y="24" text-anchor="end">Q</text>
+      <text x="50" y="-26" text-anchor="middle" font-size="9.5">S</text><text x="50" y="33" text-anchor="middle" font-size="9.5">R</text>
+    </g>
+    <line x1="66" y1="12.5" x2="74" y2="12.5" stroke="#0f172a" stroke-width="1"/>
+  </g>
+  <g id="jkff"><!-- J (0,-20) CLK (0,0) K (0,20) | Q (100,-20) Q' (100,20) | S_D' (50,-60) R_D' (50,60); falling-edge: add bubble yourself -->
+    <path d="M0,-20 H20 M0,0 H20 M0,20 H20 M80,-20 H100 M88,20 H100 M50,-60 V-48 M50,60 V48" class="wire" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="20" y="-40" width="60" height="80" rx="2" class="ic" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="84" cy="20" r="3.5" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <circle cx="50" cy="-44" r="3.5" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <circle cx="50" cy="44" r="3.5" class="bubble" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <polyline points="20,-6 28,0 20,6" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+    <g font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="11" fill="#0f172a">
+      <text x="26" y="-16">1J</text><text x="31" y="4">C1</text><text x="26" y="24">1K</text>
+      <text x="74" y="-16" text-anchor="end">Q</text><text x="74" y="24" text-anchor="end">Q</text>
+      <text x="50" y="-26" text-anchor="middle" font-size="9.5">S</text><text x="50" y="33" text-anchor="middle" font-size="9.5">R</text>
+    </g>
+    <line x1="66" y1="12.5" x2="74" y2="12.5" stroke="#0f172a" stroke-width="1"/>
+  </g>
+  <g id="clk"><!-- clock-edge triangle: origin on the IC's left edge, pin row y=0 -->
+    <polyline points="0,-6 8,0 0,6" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+  </g>
+</defs>
+</svg>

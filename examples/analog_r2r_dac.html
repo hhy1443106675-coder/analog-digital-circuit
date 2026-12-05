@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #ffffff; color: #0f172a;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", "Noto Sans CJK SC", sans-serif;
+      display: inline-block; padding: 16px 20px;
+    }
+    .title    { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+    .subtitle { font-size: 12px; color: #475569; margin-bottom: 10px; font-variant-numeric: lining-nums; }
+    svg text {
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .wire       { stroke: #1e293b; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-blue  { stroke: #2563eb; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-red   { stroke: #dc2626; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .comp       { fill: #ffffff; stroke: #1e293b; stroke-width: 1.6; stroke-linejoin: round; }
+    .gate       { fill: #f8fafc; stroke: #1e293b; stroke-width: 1.6; stroke-linejoin: round; }
+    .lbl        { fill: #0f172a; font-size: 12px; font-weight: 700; }
+    .lbl-italic { fill: #0f172a; font-size: 13px; font-style: italic; font-family: "Times New Roman", Times, "STIX Two Text", serif; }
+    .lbl-sub    { fill: #475569; font-size: 10.5px; }
+    .sub        { font-size: 9px; font-style: normal; }
+    .dot        { fill: #1e293b; }
+    .dot-blue   { fill: #2563eb; }
+    .bubble     { fill: #ffffff; stroke: #1e293b; stroke-width: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="title">示例 · 4 位倒 T 形 R-2R 电阻网络 D/A 转换器</div>
+  <div class="subtitle">取 R<sub>f</sub> = R：u<sub>O</sub> = −(U<sub>REF</sub> / 16)·(8d₃ + 4d₂ + 2d₁ + d₀) | 蓝线为虚地求和母线 (ΣI)</div>
+  <svg width="680" height="300" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+    <!-- 最左终端匹配电阻 2R 接地 -->
+    <use href="#res-h" x="100" y="70" />
+    <text x="130" y="58" text-anchor="middle" class="lbl-italic">2R</text>
+    <use href="#gnd" x="100" y="70" />
+
+    <!-- 水平 R 梯形网络: 节点 x=160, 240, 320, 400 (y=70) -->
+    <use href="#res-h" x="160" y="70" /><text x="190" y="58" text-anchor="middle" class="lbl-italic">R</text>
+    <line x1="220" y1="70" x2="240" y2="70" class="wire" />
+    <use href="#res-h" x="240" y="70" /><text x="270" y="58" text-anchor="middle" class="lbl-italic">R</text>
+    <line x1="300" y1="70" x2="320" y2="70" class="wire" />
+    <use href="#res-h" x="320" y="70" /><text x="350" y="58" text-anchor="middle" class="lbl-italic">R</text>
+    <line x1="380" y1="70" x2="400" y2="70" class="wire" />
+
+    <!-- MSB 端接 +U_REF -->
+    <line x1="400" y1="70" x2="430" y2="70" class="wire-red" />
+    <use href="#term" x="430" y="70" />
+    <text x="442" y="74" class="lbl-italic">+U<tspan class="sub" dy="3">REF</tspan></text>
+
+    <!-- 四条竖直 2R 支路 + 单刀双掷开关 S0..S3 -->
+    <circle cx="160" cy="70" r="2.6" class="dot" /><use href="#res-v" x="160" y="70" /><text x="174" y="104" class="lbl-italic">2R</text>
+    <use href="#spdt-v" x="160" y="130" /><text x="132" y="154" text-anchor="end" class="lbl-italic">S<tspan class="sub" dy="3">0</tspan></text>
+
+    <circle cx="240" cy="70" r="2.6" class="dot" /><use href="#res-v" x="240" y="70" /><text x="254" y="104" class="lbl-italic">2R</text>
+    <use href="#spdt-v" x="240" y="130" /><text x="212" y="154" text-anchor="end" class="lbl-italic">S<tspan class="sub" dy="3">1</tspan></text>
+
+    <circle cx="320" cy="70" r="2.6" class="dot" /><use href="#res-v" x="320" y="70" /><text x="334" y="104" class="lbl-italic">2R</text>
+    <use href="#spdt-v" x="320" y="130" /><text x="292" y="154" text-anchor="end" class="lbl-italic">S<tspan class="sub" dy="3">2</tspan></text>
+
+    <circle cx="400" cy="70" r="2.6" class="dot" /><use href="#res-v" x="400" y="70" /><text x="414" y="104" class="lbl-italic">2R</text>
+    <use href="#spdt-v" x="400" y="130" /><text x="372" y="154" text-anchor="end" class="lbl-italic">S<tspan class="sub" dy="3">3</tspan></text>
+
+    <!-- 左掷 (1) -> 蓝色虚地求和母线 (y=200) -> 运放反相端 (470,200) -->
+    <polyline points="140,180 140,200 470,200" class="wire-blue" />
+    <line x1="220" y1="180" x2="220" y2="200" class="wire-blue" /><circle cx="220" cy="200" r="2.6" class="dot-blue" />
+    <line x1="300" y1="180" x2="300" y2="200" class="wire-blue" /><circle cx="300" cy="200" r="2.6" class="dot-blue" />
+    <line x1="380" y1="180" x2="380" y2="200" class="wire-blue" /><circle cx="380" cy="200" r="2.6" class="dot-blue" />
+    <text x="130" y="196" text-anchor="end" class="lbl-sub" style="fill:#2563eb;">1 (ΣI)</text>
+
+    <!-- 右掷 (0) -> 地母线 (y=230) -->
+    <line x1="180" y1="180" x2="180" y2="230" class="wire" />
+    <line x1="260" y1="180" x2="260" y2="230" class="wire" /><circle cx="260" cy="230" r="2.6" class="dot" />
+    <line x1="340" y1="180" x2="340" y2="230" class="wire" /><circle cx="340" cy="230" r="2.6" class="dot" />
+    <line x1="420" y1="180" x2="420" y2="230" class="wire" />
+    <line x1="180" y1="230" x2="420" y2="230" class="wire" />
+    <circle cx="300" cy="230" r="2.6" class="dot" />
+    <use href="#gnd" x="300" y="230" />
+
+    <!-- 运放 (中心 470,220): −(470,200), +(470,240), Out(570,220) -->
+    <use href="#opamp" x="470" y="220" />
+    <line x1="470" y1="240" x2="450" y2="240" class="wire" />
+    <use href="#gnd" x="450" y="240" />
+
+    <!-- 反馈电阻 Rf -->
+    <circle cx="450" cy="200" r="2.6" class="dot-blue" />
+    <polyline points="450,200 450,140 480,140" class="wire" />
+    <use href="#res-h" x="480" y="140" />
+    <text x="510" y="128" text-anchor="middle" class="lbl-italic">R<tspan class="sub" dy="3">f</tspan></text>
+    <polyline points="540,140 580,140 580,220 570,220" class="wire" />
+    <circle cx="580" cy="220" r="2.6" class="dot" />
+    <line x1="580" y1="220" x2="610" y2="220" class="wire" />
+    <use href="#term" x="610" y="220" />
+    <text x="622" y="224" class="lbl-italic">u<tspan class="sub" dy="3">O</tspan></text>
+  </svg>
+</body>
+</html>

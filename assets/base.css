@@ -1,0 +1,35 @@
+/* analog-digital-circuit base stylesheet — paste inside <style> of every figure.
+   Fonts: never Consolas/Cascadia (slashed 0) and never Georgia (old-style digits). */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #ffffff; color: #0f172a;
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", "Noto Sans CJK SC", sans-serif;
+  display: inline-block; padding: 16px 20px;
+}
+.title    { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+.subtitle { font-size: 12px; color: #475569; margin-bottom: 10px; font-variant-numeric: lining-nums; }
+svg text {
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.wire       { stroke: #1e293b; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wire-blue  { stroke: #2563eb; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wire-red   { stroke: #dc2626; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wire-green { stroke: #059669; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.guide      { stroke: #64748b; stroke-width: 1.1; fill: none; stroke-dasharray: 4 3; }
+.grid       { stroke: #e2e8f0; stroke-width: 1; fill: none; stroke-dasharray: 3 3; }
+.comp       { fill: #ffffff; stroke: #1e293b; stroke-width: 1.6; stroke-linejoin: round; }
+.gate       { fill: #f8fafc; stroke: #1e293b; stroke-width: 1.6; stroke-linejoin: round; }
+.ic         { fill: #f8fafc; stroke: #0f172a; stroke-width: 2; }
+.pin        { fill: #0f172a; font-size: 11px; }
+.pinno      { fill: #64748b; font-size: 9.5px; }
+.lbl        { fill: #0f172a; font-size: 12px; font-weight: 700; }
+.lbl-italic { fill: #0f172a; font-size: 13px; font-style: italic; font-family: "Times New Roman", Times, "STIX Two Text", serif; }
+.lbl-sub    { fill: #475569; font-size: 10.5px; }
+.sub        { font-size: 9px; font-style: normal; }           /* <tspan class="sub" dy="3">b1</tspan> */
+.dot        { fill: #1e293b; }
+.dot-blue   { fill: #2563eb; }
+.dot-red    { fill: #dc2626; }
+.dot-green  { fill: #059669; }
+.bubble     { fill: #ffffff; stroke: #1e293b; stroke-width: 1.5; }
+.ovl        { stroke: #0f172a; stroke-width: 1; }             /* overbar line above a pin name */

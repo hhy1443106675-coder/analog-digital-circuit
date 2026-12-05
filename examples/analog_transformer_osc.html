@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #ffffff; color: #0f172a;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", "Noto Sans CJK SC", sans-serif;
+      display: inline-block; padding: 16px 20px;
+    }
+    .title    { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+    .subtitle { font-size: 12px; color: #475569; margin-bottom: 10px; font-variant-numeric: lining-nums; }
+    svg text {
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .wire       { stroke: #1e293b; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-green { stroke: #059669; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .comp       { fill: #ffffff; stroke: #1e293b; stroke-width: 1.6; stroke-linejoin: round; }
+    .lbl        { fill: #0f172a; font-size: 12px; font-weight: 700; }
+    .lbl-italic { fill: #0f172a; font-size: 13px; font-style: italic; font-family: "Times New Roman", Times, "STIX Two Text", serif; }
+    .lbl-sub    { fill: #475569; font-size: 10.5px; }
+    .sub        { font-size: 9px; font-style: normal; }
+    .dot        { fill: #1e293b; }
+    .dot-green  { fill: #059669; }
+    .bubble     { fill: #ffffff; stroke: #1e293b; stroke-width: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="title">示例 · 变压器反馈式 LC 正弦波振荡电路（共射极）</div>
+  <div class="subtitle">L1C 并联谐振作集电极负载 · L2 经 Cb 正反馈至基极 · 黑点 = 同名端 · f₀ ≈ 1 / (2π√(L₁C))</div>
+  <svg width="490" height="340" viewBox="0 0 490 340" xmlns="http://www.w3.org/2000/svg">
+    <!-- +VCC 电源母线 (y=50, x=150..380) -->
+    <use href="#term" x="280" y="30" />
+    <text x="280" y="20" text-anchor="middle" class="lbl-italic">+V<tspan class="sub" dy="3">CC</tspan></text>
+    <line x1="280" y1="34" x2="280" y2="50" class="wire" />
+    <circle cx="280" cy="50" r="2.6" class="dot" />
+    <line x1="150" y1="50" x2="380" y2="50" class="wire" />
+
+    <!-- 基极分压偏置 Rb1 (150,70..130), Rb2 (150,200..260) -->
+    <line x1="150" y1="50" x2="150" y2="70" class="wire" />
+    <use href="#res-v" x="150" y="70" />
+    <text x="138" y="104" text-anchor="end" class="lbl-italic">R<tspan class="sub" dy="3">b1</tspan></text>
+    <line x1="150" y1="130" x2="150" y2="200" class="wire" />
+    <circle cx="150" cy="170" r="2.6" class="dot" />
+    <use href="#res-v" x="150" y="200" />
+    <text x="138" y="234" text-anchor="end" class="lbl-italic">R<tspan class="sub" dy="3">b2</tspan></text>
+    <line x1="150" y1="260" x2="150" y2="280" class="wire" />
+    <use href="#gnd" x="150" y="280" />
+
+    <!-- NPN 三极管 T (Base 230,170; C 260,140; E 260,200) -->
+    <line x1="150" y1="170" x2="230" y2="170" class="wire" />
+    <use href="#npn" x="230" y="170" />
+    <text x="224" y="152" text-anchor="end" class="lbl-italic">T</text>
+
+    <!-- 发射极 Re (260,210..270) + 旁路 Ce (310,210..270) -->
+    <line x1="260" y1="200" x2="260" y2="210" class="wire" />
+    <use href="#res-v" x="260" y="210" />
+    <text x="248" y="244" text-anchor="end" class="lbl-italic">R<tspan class="sub" dy="3">e</tspan></text>
+    <line x1="260" y1="270" x2="260" y2="280" class="wire" />
+
+    <circle cx="260" cy="205" r="2.6" class="dot" />
+    <polyline points="260,205 310,205 310,210" class="wire" />
+    <use href="#cap-v" x="310" y="210" />
+    <text x="328" y="244" class="lbl-italic">C<tspan class="sub" dy="3">e</tspan></text>
+    <line x1="310" y1="270" x2="310" y2="280" class="wire" />
+    <line x1="260" y1="280" x2="310" y2="280" class="wire" />
+    <circle cx="260" cy="280" r="2.6" class="dot" />
+    <use href="#gnd" x="260" y="280" />
+
+    <!-- LC 并联谐振槽路: C (330,60..120), 变压器原边 L1 (380,60..120) -->
+    <line x1="330" y1="50" x2="330" y2="60" class="wire" />
+    <circle cx="330" cy="50" r="2.6" class="dot" />
+    <use href="#cap-v" x="330" y="60" />
+    <text x="312" y="94" text-anchor="end" class="lbl-italic">C</text>
+    <line x1="330" y1="120" x2="330" y2="140" class="wire" />
+
+    <line x1="380" y1="50" x2="380" y2="60" class="wire" />
+    <use href="#xfmr" x="380" y="60" />
+    <text x="366" y="106" text-anchor="end" class="lbl-italic">L<tspan class="sub" dy="3">1</tspan></text>
+    <text x="424" y="106" class="lbl-italic">L<tspan class="sub" dy="3">2</tspan></text>
+    <!-- 同名端黑点 -->
+    <circle cx="372" cy="66" r="2.5" class="dot" />
+    <circle cx="418" cy="114" r="2.5" class="dot" />
+
+    <!-- 集电极接 LC 下端 (y=140) -->
+    <polyline points="260,140 380,140 380,120" class="wire" />
+    <circle cx="330" cy="140" r="2.6" class="dot" />
+
+    <!-- 副边 L2 (x=410, y=60..120): 上端接地，下端经绿色正反馈线与 Cb 紧凑接回基极 -->
+    <polyline points="410,60 410,45 450,45 450,70" class="wire" />
+    <use href="#gnd" x="450" y="70" />
+
+    <polyline points="410,120 410,310 330,310" class="wire-green" />
+    <use href="#cap-h" x="270" y="310" />
+    <text x="300" y="332" text-anchor="middle" class="lbl-italic">C<tspan class="sub" dy="3">b</tspan></text>
+    <polyline points="270,310 190,310 190,170" class="wire-green" />
+    <circle cx="190" cy="170" r="2.6" class="dot-green" />
+  </svg>
+</body>
+</html>
